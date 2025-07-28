@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Insurance Score Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <i class="fas fa-shield-heart"></i>
+                <h1>Health Insurance Score Calculator</h1>
+                <p>Get your personalized health insurance risk assessment</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="form-container" id="formContainer">
+                <form id="insuranceForm" class="insurance-form">
+                    <!-- Personal Information -->
+                    <div class="form-section">
+                        <h2><i class="fas fa-user"></i> Personal Information</h2>
+                        <div class="form-group">
+                            <label for="age">Age</label>
+                            <input type="number" id="age" name="age" min="18" max="100" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="income">Annual Income ($)</label>
+                            <input type="number" id="income" name="income" min="0" step="1000" required>
+                        </div>
+                    </div>
+
+                    <!-- Health Conditions -->
+                    <div class="form-section">
+                        <h2><i class="fas fa-heartbeat"></i> Health Conditions</h2>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="healthConditions" value="diabetes">
+                                <span class="checkmark"></span>
+                                Diabetes
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="healthConditions" value="heart_disease">
+                                <span class="checkmark"></span>
+                                Heart Disease
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="healthConditions" value="high_bp">
+                                <span class="checkmark"></span>
+                                High Blood Pressure
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="healthConditions" value="asthma">
+                                <span class="checkmark"></span>
+                                Asthma
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="healthConditions" value="obesity">
+                                <span class="checkmark"></span>
+                                Obesity
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="healthConditions" value="cancer_history">
+                                <span class="checkmark"></span>
+                                Cancer History
+                            </label>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="chronicConditions">Number of Chronic Conditions</label>
+                            <input type="number" id="chronicConditions" name="chronicConditions" min="0" max="10" value="0" required>
+                        </div>
+                    </div>
+
+                    <!-- Lifestyle -->
+                    <div class="form-section">
+                        <h2><i class="fas fa-running"></i> Lifestyle</h2>
+                        <div class="form-group">
+                            <label for="smoking">Smoking Status</label>
+                            <select id="smoking" name="smoking" required>
+                                <option value="">Select smoking status</option>
+                                <option value="never">Never smoked</option>
+                                <option value="former">Former smoker</option>
+                                <option value="occasional">Occasional smoker</option>
+                                <option value="regular">Regular smoker</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="exercise">Exercise Frequency</label>
+                            <select id="exercise" name="exercise" required>
+                                <option value="">Select exercise frequency</option>
+                                <option value="daily">Daily</option>
+                                <option value="weekly">3-4 times per week</option>
+                                <option value="monthly">1-2 times per week</option>
+                                <option value="rarely">Rarely</option>
+                                <option value="never">Never</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="diet">Diet Quality</label>
+                            <select id="diet" name="diet" required>
+                                <option value="">Select diet quality</option>
+                                <option value="excellent">Excellent</option>
+                                <option value="good">Good</option>
+                                <option value="fair">Fair</option>
+                                <option value="poor">Poor</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="alcohol">Alcohol Consumption</label>
+                            <select id="alcohol" name="alcohol" required>
+                                <option value="">Select alcohol consumption</option>
+                                <option value="none">None</option>
+                                <option value="moderate">Moderate</option>
+                                <option value="heavy">Heavy</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Family History -->
+                    <div class="form-section">
+                        <h2><i class="fas fa-users"></i> Family History</h2>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="familyHistory" value="heart_disease">
+                                <span class="checkmark"></span>
+                                Heart Disease
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="familyHistory" value="diabetes">
+                                <span class="checkmark"></span>
+                                Diabetes
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="familyHistory" value="cancer">
+                                <span class="checkmark"></span>
+                                Cancer
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="familyHistory" value="stroke">
+                                <span class="checkmark"></span>
+                                Stroke
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Coverage Preferences -->
+                    <div class="form-section">
+                        <h2><i class="fas fa-shield-alt"></i> Coverage Preferences</h2>
+                        <div class="form-group">
+                            <label for="coverageType">Coverage Type</label>
+                            <select id="coverageType" name="coverageType" required>
+                                <option value="">Select coverage type</option>
+                                <option value="basic">Basic Coverage</option>
+                                <option value="standard">Standard Coverage</option>
+                                <option value="premium">Premium Coverage</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="deductible">Preferred Deductible ($)</label>
+                            <select id="deductible" name="deductible" required>
+                                <option value="">Select deductible</option>
+                                <option value="500">$500</option>
+                                <option value="1000">$1,000</option>
+                                <option value="2500">$2,500</option>
+                                <option value="5000">$5,000</option>
+                                <option value="7500">$7,500</option>
+                                <option value="10000">$10,000</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-calculator"></i>
+                        Calculate Insurance Score
+                    </button>
+                </form>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-container" id="resultsContainer" style="display: none;">
+                <div class="results-content">
+                    <h2><i class="fas fa-chart-line"></i> Your Health Insurance Score</h2>
+                    
+                    <div class="score-display">
+                        <div class="score-circle">
+                            <div class="score-value" id="scoreValue">0</div>
+                            <div class="score-max">/1000</div>
+                        </div>
+                        <div class="risk-level" id="riskLevel">
+                            <span class="risk-badge" id="riskBadge">Low Risk</span>
+                            <p id="riskDescription">Excellent health profile with low insurance risk</p>
+                        </div>
+                    </div>
+
+                    <div class="score-breakdown">
+                        <h3>Score Breakdown</h3>
+                        <div class="breakdown-grid" id="breakdownGrid">
+                            <!-- Breakdown items will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="recommendations">
+                        <h3>Recommendations</h3>
+                        <ul id="recommendationsList">
+                            <!-- Recommendations will be populated by JavaScript -->
+                        </ul>
+                    </div>
+
+                    <div class="actions">
+                        <button id="newCalculation" class="btn-secondary">
+                            <i class="fas fa-redo"></i>
+                            New Calculation
+                        </button>
+                        <button id="shareResults" class="btn-primary">
+                            <i class="fas fa-share"></i>
+                            Share Results
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div class="loading" id="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Calculating your insurance score...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
