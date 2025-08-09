@@ -8,6 +8,10 @@ import { ProvidersModule } from './modules/providers/providers.module';
 import { UsersModule } from './modules/users/users.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { BookingsModule } from './modules/bookings/bookings.module';
+import { AvailabilityModule } from './modules/availability/availability.module';
+import { ServicesModule } from './modules/services/services.module';
+import { PaymentsModule } from './modules/payments/payments.module';
+import { ChatModule } from './modules/chat/chat.module';
 
 @Module({
   imports: [
@@ -31,6 +35,10 @@ import { BookingsModule } from './modules/bookings/bookings.module';
     UsersModule,
     AuthModule,
     BookingsModule,
+    AvailabilityModule,
+    ServicesModule,
+    PaymentsModule,
+    ChatModule,
   ],
   controllers: [AppController],
   providers: [AppService],

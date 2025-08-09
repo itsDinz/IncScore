@@ -2,11 +2,11 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 class ApiClient {
-  ApiClient({String? baseUrl, String? token})
-      : _baseUrl = baseUrl ?? 'http://localhost:3001',
-        _token = token;
+  ApiClient._internal();
+  static final ApiClient _instance = ApiClient._internal();
+  factory ApiClient() => _instance;
 
-  String _baseUrl;
+  String _baseUrl = 'http://localhost:3001';
   String? _token;
 
   void updateToken(String? token) => _token = token;
@@ -17,18 +17,18 @@ class ApiClient {
         if (_token != null) 'Authorization': 'Bearer $_token',
       };
 
-  Future<Map<String, dynamic>> post(String path, Map<String, dynamic> body) async {
+  Future<dynamic> post(String path, Map<String, dynamic> body) async {
     final res = await http.post(Uri.parse('$_baseUrl$path'),
         headers: _headers(), body: jsonEncode(body));
     _ensureOk(res);
-    return jsonDecode(res.body) as Map<String, dynamic>;
+    return jsonDecode(res.body);
   }
 
-  Future<Map<String, dynamic>> get(String path, [Map<String, dynamic>? query]) async {
+  Future<dynamic> get(String path, [Map<String, dynamic>? query]) async {
     final uri = Uri.parse('$_baseUrl$path').replace(queryParameters: query);
     final res = await http.get(uri, headers: _headers());
     _ensureOk(res);
-    return jsonDecode(res.body) as Map<String, dynamic>;
+    return jsonDecode(res.body);
   }
 
   void _ensureOk(http.Response res) {

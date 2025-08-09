@@ -17,6 +17,10 @@ const providers_module_1 = require("./modules/providers/providers.module");
 const users_module_1 = require("./modules/users/users.module");
 const auth_module_1 = require("./modules/auth/auth.module");
 const bookings_module_1 = require("./modules/bookings/bookings.module");
+const availability_module_1 = require("./modules/availability/availability.module");
+const services_module_1 = require("./modules/services/services.module");
+const payments_module_1 = require("./modules/payments/payments.module");
+const chat_module_1 = require("./modules/chat/chat.module");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -43,6 +47,10 @@ exports.AppModule = AppModule = __decorate([
             users_module_1.UsersModule,
             auth_module_1.AuthModule,
             bookings_module_1.BookingsModule,
+            availability_module_1.AvailabilityModule,
+            services_module_1.ServicesModule,
+            payments_module_1.PaymentsModule,
+            chat_module_1.ChatModule,
         ],
         controllers: [app_controller_1.AppController],
         providers: [app_service_1.AppService],
