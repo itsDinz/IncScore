@@ -5,6 +5,9 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { SearchModule } from './modules/search/search.module';
 import { ProvidersModule } from './modules/providers/providers.module';
+import { UsersModule } from './modules/users/users.module';
+import { AuthModule } from './modules/auth/auth.module';
+import { BookingsModule } from './modules/bookings/bookings.module';
 
 @Module({
   imports: [
@@ -25,6 +28,9 @@ import { ProvidersModule } from './modules/providers/providers.module';
     }),
     SearchModule,
     ProvidersModule,
+    UsersModule,
+    AuthModule,
+    BookingsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

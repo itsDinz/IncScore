@@ -14,6 +14,9 @@ export class User {
   @Column({ type: 'varchar', length: 160, nullable: true, unique: true })
   email!: string | null;
 
+  @Column({ type: 'varchar', length: 60, nullable: true })
+  passwordHash!: string | null;
+
   @Column({ type: 'varchar', length: 32, nullable: true, unique: true })
   phone!: string | null;
 

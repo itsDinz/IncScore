@@ -14,6 +14,9 @@ const app_controller_1 = require("./app.controller");
 const app_service_1 = require("./app.service");
 const search_module_1 = require("./modules/search/search.module");
 const providers_module_1 = require("./modules/providers/providers.module");
+const users_module_1 = require("./modules/users/users.module");
+const auth_module_1 = require("./modules/auth/auth.module");
+const bookings_module_1 = require("./modules/bookings/bookings.module");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -37,6 +40,9 @@ exports.AppModule = AppModule = __decorate([
             }),
             search_module_1.SearchModule,
             providers_module_1.ProvidersModule,
+            users_module_1.UsersModule,
+            auth_module_1.AuthModule,
+            bookings_module_1.BookingsModule,
         ],
         controllers: [app_controller_1.AppController],
         providers: [app_service_1.AppService],

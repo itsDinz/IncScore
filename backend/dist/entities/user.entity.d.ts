@@ -4,6 +4,7 @@ export declare class User {
     id: string;
     name: string;
     email: string | null;
+    passwordHash: string | null;
     phone: string | null;
     role: UserRole;
     photoUrl: string | null;

@@ -16,6 +16,7 @@ let User = class User {
     id;
     name;
     email;
+    passwordHash;
     phone;
     role;
     photoUrl;
@@ -37,6 +38,10 @@ __decorate([
     (0, typeorm_1.Column)({ type: 'varchar', length: 160, nullable: true, unique: true }),
     __metadata("design:type", Object)
 ], User.prototype, "email", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'varchar', length: 60, nullable: true }),
+    __metadata("design:type", Object)
+], User.prototype, "passwordHash", void 0);
 __decorate([
     (0, typeorm_1.Column)({ type: 'varchar', length: 32, nullable: true, unique: true }),
     __metadata("design:type", Object)
